@@ -6,6 +6,7 @@
 <title>Календарь 2027</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { overflow-anchor: none; scroll-behavior: auto; }
   body { font-family: Georgia, 'Times New Roman', serif; background: #0a0410; color: #e9d8ff; overflow-anchor: none; }
   #app, #cal, #grid { overflow-anchor: none; }
   #app[hidden] { display: none !important; }
@@ -99,13 +100,16 @@ function monthIndex(date) { return date.getFullYear() * 12 + date.getMonth(); }
 function changeMonth(step) {
   const next = monthIndex(cur) + step;
   if (next < MIN_MONTH || next > MAX_MONTH) return;
-  // Сохраняем положение страницы: перерисовка сетки не должна менять прокрутку.
   const scrollX = window.scrollX;
   const scrollY = window.scrollY;
+  // Убираем фокус с кнопки навигации: мобильный браузер может прокрутить к ней страницу.
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   cur = new Date(Math.floor(next / 12), next % 12, 1);
   render();
-  window.scrollTo(scrollX, scrollY);
-  requestAnimationFrame(() => window.scrollTo(scrollX, scrollY));
+  const restoreScroll = () => window.scrollTo({ left: scrollX, top: scrollY, behavior: 'instant' });
+  restoreScroll();
+  requestAnimationFrame(restoreScroll);
+  setTimeout(restoreScroll, 80);
 }
 let editing = null;
 for (let i = 0; i < 60; i++) {
@@ -165,6 +169,10 @@ document.getElementById('delBtn').onclick = () => {
 };
 document.getElementById('closeBtn').onclick = closeModal;
 document.getElementById('modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
+// Не даём мобильному браузеру переносить страницу к сфокусированной кнопке.
+['prev', 'next', 'todayBtn'].forEach(id => {
+  document.getElementById(id).addEventListener('pointerdown', e => e.preventDefault());
+});
 document.getElementById('prev').onclick = () => changeMonth(-1);
 document.getElementById('next').onclick = () => changeMonth(1);
 document.getElementById('todayBtn').textContent = 'К декабрю';
