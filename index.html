@@ -20,7 +20,7 @@
   #app { display: flex; min-height: 100vh; padding: 18px; gap: 18px; background: #0d0518; }
   #cover { flex: 0 0 34%; min-height: 420px; border-radius: 14px; border: 1px solid #5b21b6; position: relative; overflow: hidden; background: #150829; }
   #cover .cover-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .72; }
-  #cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,4,16,.05), rgba(10,4,16,.75)); }
+  #cover::after { content: none; }
   #cover .cn1, #cover .cn2 { z-index: 1; }
   #cover .cn1 { position: absolute; bottom: 16%; width: 100%; text-align: center; font-size: clamp(28px, 4vw, 44px); letter-spacing: 8px; font-weight: bold; color: #f5f0ff; text-shadow: 0 0 10px #a855f7, 0 0 30px #7c3aed; }
   #cover .cn2 { position: absolute; bottom: 9%; width: 100%; text-align: center; font-size: 26px; letter-spacing: 7px; color: #c084fc; text-shadow: 0 0 10px #a855f7; }
@@ -71,8 +71,7 @@
 </head>
 <body>
 <div id="splash" title="Нажмите, чтобы открыть календарь">
-  <div class="stars" id="stars"></div><img class="splash-photo" src="poll.png" alt=""><div class="moon"></div><div class="crown">♛</div>
-  <div class="neon3">2027</div>
+  <div class="stars" id="stars"></div><img class="splash-photo" src="poll.png" alt=""><div class="moon"></div>
   <button id="openBtn">Открыть календарь ▸</button>
 </div>
 <div id="app" hidden>
