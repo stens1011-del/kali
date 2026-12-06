@@ -10,6 +10,7 @@
   #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; background: radial-gradient(circle at 72% 28%, #4c1d95 0%, #2e1065 30%, #1b0938 60%, #0a0410 100%); cursor: pointer; }
   .stars span { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #d8b4fe; opacity: .7; box-shadow: 0 0 6px #a855f7; animation: tw 3s infinite; }
   @keyframes tw { 50% { opacity: .2; } }
+  .splash-photo { position: absolute; width: min(42vw, 360px); height: min(42vw, 360px); object-fit: cover; border-radius: 50%; opacity: .30; border: 2px solid rgba(216,180,254,.7); box-shadow: 0 0 55px rgba(168,85,247,.7); }
   .moon { position: absolute; top: 7%; right: 12%; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f3e8ff, #c4b5fd 60%, #7c3aed); box-shadow: 0 0 60px 25px rgba(168,85,247,.45); }
   .neon1 { font-size: clamp(52px, 10vw, 92px); letter-spacing: clamp(5px, 1.5vw, 14px); color: #f5f0ff; font-weight: bold; text-shadow: 0 0 8px #a855f7, 0 0 22px #7c3aed, 0 0 48px #6d28d9; z-index: 2; }
   .neon2 { font-size: clamp(18px, 4vw, 30px); letter-spacing: clamp(3px, 1vw, 10px); margin-top: 6px; color: #ddd0ff; text-shadow: 0 0 8px #a855f7, 0 0 26px #7c3aed; z-index: 2; }
@@ -17,7 +18,10 @@
   .crown { font-size: 44px; z-index: 2; }
   #openBtn { margin-top: 44px; padding: 14px 38px; font-size: 19px; font-family: inherit; color: #f3e8ff; background: linear-gradient(180deg, #4c1d95, #2e1065); border: 1px solid #a855f7; border-radius: 6px; cursor: pointer; box-shadow: 0 0 18px rgba(168,85,247,.6); z-index: 2; }
   #app { display: flex; min-height: 100vh; padding: 18px; gap: 18px; background: #0d0518; }
-  #cover { flex: 0 0 34%; min-height: 420px; border-radius: 14px; border: 1px solid #5b21b6; position: relative; overflow: hidden; background: radial-gradient(circle at 70% 25%, #4c1d95 0%, #2e1065 40%, #150829 80%); }
+  #cover { flex: 0 0 34%; min-height: 420px; border-radius: 14px; border: 1px solid #5b21b6; position: relative; overflow: hidden; background: #150829; }
+  #cover .cover-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .72; }
+  #cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,4,16,.05), rgba(10,4,16,.75)); }
+  #cover .cn1, #cover .cn2 { z-index: 1; }
   #cover .cn1 { position: absolute; bottom: 16%; width: 100%; text-align: center; font-size: clamp(28px, 4vw, 44px); letter-spacing: 8px; font-weight: bold; color: #f5f0ff; text-shadow: 0 0 10px #a855f7, 0 0 30px #7c3aed; }
   #cover .cn2 { position: absolute; bottom: 9%; width: 100%; text-align: center; font-size: 26px; letter-spacing: 7px; color: #c084fc; text-shadow: 0 0 10px #a855f7; }
   #cover .cm { position: absolute; top: 6%; right: 10%; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f3e8ff, #c4b5fd 60%, #7c3aed); box-shadow: 0 0 40px 15px rgba(168,85,247,.4); }
@@ -31,6 +35,7 @@
   #week div { text-align: center; color: #a78bfa; font-size: 16px; }
   #grid { flex: 1; grid-template-rows: repeat(6, minmax(75px, 1fr)); }
   .day { min-width: 0; background: #170b2e; border: 1px solid #3b2160; border-radius: 10px; padding: 8px; cursor: pointer; display: flex; flex-direction: column; overflow: hidden; }
+  .day.empty { background: transparent; border-color: transparent; cursor: default; }
   .day:hover { border-color: #a855f7; box-shadow: 0 0 10px rgba(168,85,247,.5); }
   .day.other { opacity: .25; }
   .day.weekend { background: #1c0d38; }
@@ -66,12 +71,12 @@
 </head>
 <body>
 <div id="splash" title="Нажмите, чтобы открыть календарь">
-  <div class="stars" id="stars"></div><div class="moon"></div><div class="crown">♛</div>
+  <div class="stars" id="stars"></div><img class="splash-photo" src="poll.png" alt=""><div class="moon"></div><div class="crown">♛</div>
   <div class="neon1">STEN</div><div class="neon2">— КАЛЕНДАРЬ —</div><div class="neon3">2027</div>
   <button id="openBtn">Открыть календарь ▸</button>
 </div>
 <div id="app" hidden>
-  <div id="cover"><div class="cm"></div><div class="cn1">✦ STEN ✦</div><div class="cn2">КАЛЕНДАРЬ 2027</div></div>
+  <div id="cover"><img class="cover-photo" src="pol.png" alt="Фото календаря"><div class="cm"></div><div class="cn1">✦ STEN ✦</div><div class="cn2">КАЛЕНДАРЬ 2027</div></div>
   <div id="cal">
     <div id="head"><button class="nav" id="prev" aria-label="Предыдущий месяц">◀</button><div id="monthName"></div><button class="nav" id="next" aria-label="Следующий месяц">▶</button><button id="todayBtn">Сегодня</button></div>
     <div id="week"><div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div></div>
@@ -82,7 +87,7 @@
 <script>
 'use strict';
 const MONTHS = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
-let cur = new Date(); cur.setDate(1);
+let cur = new Date(2027, 0, 1);
 let editing = null;
 for (let i = 0; i < 60; i++) {
   const s = document.createElement('span');
@@ -103,22 +108,18 @@ function render() {
   const events = allEvents();
   const first = (new Date(y, m, 1).getDay() + 6) % 7;
   const days = new Date(y, m + 1, 0).getDate();
-  const prevDays = new Date(y, m, 0).getDate();
   const now = new Date();
   const isCurMonth = now.getFullYear() === y && now.getMonth() === m;
   for (let i = 0; i < 42; i++) {
     const d = document.createElement('div'); d.className = 'day';
-    let num, other = false;
-    if (i < first) { num = prevDays - first + 1 + i; other = true; }
-    else if (i < first + days) num = i - first + 1;
-    else { num = i - first - days + 1; other = true; }
-    if (other) d.classList.add('other');
-    if (!other && isCurMonth && num === now.getDate()) d.classList.add('today');
+    if (i < first || i >= first + days) { d.classList.add('empty'); grid.appendChild(d); continue; }
+    const num = i - first + 1;
+    if (isCurMonth && num === now.getDate()) d.classList.add('today');
     if (i % 7 >= 5) d.classList.add('weekend');
     const key = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(num).padStart(2, '0');
     const list = events[key] || [];
     const n = document.createElement('div'); n.className = 'dnum'; n.textContent = num; d.appendChild(n);
-    if (!other && list.length) {
+    if (list.length) {
       const st = document.createElement('div'); st.className = 'star'; st.textContent = '✦ ' + list.length; d.appendChild(st);
       const e1 = document.createElement('div'); e1.className = 'ev'; e1.textContent = list[0]; d.appendChild(e1);
     }
@@ -145,17 +146,18 @@ document.getElementById('delBtn').onclick = () => {
 };
 document.getElementById('closeBtn').onclick = closeModal;
 document.getElementById('modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
-document.getElementById('prev').onclick = () => { cur.setMonth(cur.getMonth() - 1); render(); };
-document.getElementById('next').onclick = () => { cur.setMonth(cur.getMonth() + 1); render(); };
-document.getElementById('todayBtn').onclick = () => { const n = new Date(); cur = new Date(n.getFullYear(), n.getMonth(), 1); render(); };
+document.getElementById('prev').onclick = () => { if (cur.getMonth() > 0) { cur.setMonth(cur.getMonth() - 1); render(); } };
+document.getElementById('next').onclick = () => { if (cur.getMonth() < 11) { cur.setMonth(cur.getMonth() + 1); render(); } };
+document.getElementById('todayBtn').textContent = 'К январю';
+document.getElementById('todayBtn').onclick = () => { cur = new Date(2027, 0, 1); render(); };
 document.addEventListener('keydown', e => {
   if (document.getElementById('modal').classList.contains('show')) {
     if (e.key === 'Escape') closeModal();
     if (e.key === 'Enter' && e.ctrlKey) document.getElementById('saveBtn').click();
     return;
   }
-  if (e.key === 'ArrowLeft') { cur.setMonth(cur.getMonth() - 1); render(); }
-  if (e.key === 'ArrowRight') { cur.setMonth(cur.getMonth() + 1); render(); }
+  if (e.key === 'ArrowLeft' && cur.getMonth() > 0) { cur.setMonth(cur.getMonth() - 1); render(); }
+  if (e.key === 'ArrowRight' && cur.getMonth() < 11) { cur.setMonth(cur.getMonth() + 1); render(); }
 });
 function openApp() { document.getElementById('splash').style.display = 'none'; document.getElementById('app').hidden = false; render(); }
 document.getElementById('openBtn').onclick = e => { e.stopPropagation(); openApp(); };
