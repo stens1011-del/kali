@@ -16,12 +16,10 @@
   .neon3 { font-size: clamp(38px, 7vw, 58px); margin-top: 10px; color: #c084fc; font-style: italic; text-shadow: 0 0 10px #a855f7, 0 0 34px #7c3aed; z-index: 2; }
   .crown { font-size: 44px; z-index: 2; }
   #openBtn { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%); margin-top: 0; z-index: 3; padding: 14px 38px; font-size: 19px; font-family: inherit; color: #f3e8ff; background: linear-gradient(180deg, #4c1d95, #2e1065); border: 1px solid #a855f7; border-radius: 6px; cursor: pointer; box-shadow: 0 0 18px rgba(168,85,247,.6); z-index: 2; }
-  #app { position: relative; display: flex; min-height: 100vh; padding: 22px; gap: 18px; background: #0d0518; border: 6px double #8b5cf6; box-shadow: inset 0 0 0 4px #0d0518, inset 0 0 0 6px rgba(216,180,254,.55); }
-  #app::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(192,132,252,.65); pointer-events: none; }
-  #app > * { position: relative; }
+  #app { display: flex; min-height: 100vh; padding: 18px; gap: 18px; background: #0d0518; }
   #cover { flex: 0 0 34%; min-height: 420px; border-radius: 14px; border: 1px solid #5b21b6; position: relative; overflow: hidden; background: #150829; }
   #cover .cover-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 1; background: #150829; }
-  #cover::after { content: none; }
+  #cover::after { content: ""; position: absolute; inset: 12px; border: 4px double rgba(192,132,252,.9); box-shadow: inset 0 0 18px rgba(168,85,247,.22), 0 0 14px rgba(168,85,247,.28); pointer-events: none; z-index: 2; }
   #cover .cn1, #cover .cn2 { z-index: 1; }
   #cover .cn1 { position: absolute; bottom: 16%; width: 100%; text-align: center; font-size: clamp(28px, 4vw, 44px); letter-spacing: 8px; font-weight: bold; color: #f5f0ff; text-shadow: 0 0 10px #a855f7, 0 0 30px #7c3aed; }
   #cover .cn2 { position: absolute; bottom: 9%; width: 100%; text-align: center; font-size: 26px; letter-spacing: 7px; color: #c084fc; text-shadow: 0 0 10px #a855f7; }
