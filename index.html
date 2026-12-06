@@ -27,7 +27,7 @@
   #cover .cn1 { position: absolute; bottom: 16%; width: 100%; text-align: center; font-size: clamp(28px, 4vw, 44px); letter-spacing: 8px; font-weight: bold; color: #f5f0ff; text-shadow: 0 0 10px #a855f7, 0 0 30px #7c3aed; }
   #cover .cn2 { position: absolute; bottom: 9%; width: 100%; text-align: center; font-size: 26px; letter-spacing: 7px; color: #c084fc; text-shadow: 0 0 10px #a855f7; }
   #cover .cm { position: absolute; top: 6%; right: 10%; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f3e8ff, #c4b5fd 60%, #7c3aed); box-shadow: 0 0 40px 15px rgba(168,85,247,.4); }
-  #cal { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  #cal { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
   #head { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; padding: 8px 0 16px; }
   #monthName { font-size: clamp(20px, 3vw, 30px); color: #c4b5fd; letter-spacing: 3px; min-width: 180px; text-align: center; }
   .nav { font-size: 24px; background: #1e1140; color: #c084fc; border: 1px solid #5b21b6; border-radius: 6px; width: 46px; height: 40px; cursor: pointer; }
@@ -35,7 +35,7 @@
   #week, #grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
   #week { padding-bottom: 8px; }
   #week div { text-align: center; color: #a78bfa; font-size: 16px; }
-  #grid { flex: 1; grid-template-rows: repeat(6, minmax(75px, 1fr)); }
+  #grid { flex: 1; min-height: 0; grid-template-rows: repeat(6, minmax(0, 1fr)); }
   .day { min-width: 0; background: #170b2e; border: 1px solid #3b2160; border-radius: 10px; padding: 8px; cursor: pointer; display: flex; flex-direction: column; overflow: hidden; }
   .day.empty { background: transparent; border-color: transparent; cursor: default; }
   .day:hover { border-color: #a855f7; box-shadow: 0 0 10px rgba(168,85,247,.5); }
@@ -45,8 +45,8 @@
   .dnum { font-size: 19px; color: #e9d8ff; }
   .star { color: #fbbf24; font-size: 14px; }
   .ev { font-size: 12px; color: #a78bfa; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #signature { display: flex; justify-content: flex-end; align-items: center; flex: 0 0 auto; min-height: 54px; padding: 4px 8px 0; pointer-events: none; }
-  #signature img { display: block; width: auto; height: 44px; max-width: 110px; object-fit: contain; opacity: .9; }
+  #signature { display: flex; justify-content: flex-end; align-items: center; flex: 0 0 auto; min-height: 62px; padding: 2px 8px 0; pointer-events: none; }
+  #signature img { display: block; width: auto; height: 56px; max-width: 140px; object-fit: contain; opacity: .9; }
   #modal { position: fixed; inset: 0; background: rgba(5,2,12,.8); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 5; }
   #modal.show { display: flex; }
   #box { width: min(460px, 100%); background: #1a0f2e; border: 1px solid #a855f7; border-radius: 12px; padding: 22px; box-shadow: 0 0 30px rgba(124,58,237,.7); }
