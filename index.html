@@ -60,18 +60,35 @@
   #saveBtn { background: #6d28d9; color: #fff; }
   #delBtn, #closeBtn { background: #1e1140; color: #a78bfa; }
   @media (max-width: 760px) {
-    #app { flex-direction: column; padding: 10px; gap: 12px; }
-    #cover { flex: none; width: min(100%, 420px); aspect-ratio: 1 / 1; min-height: 0; align-self: center; }
-    #cover .cm { width: 58px; height: 58px; }
-    #cover .cn1 { bottom: 42%; }
-    #cover .cn2 { bottom: 12%; font-size: 18px; }
-    #grid, #week { gap: 4px; }
-    #grid { grid-template-rows: repeat(6, minmax(58px, 1fr)); }
-    .day { padding: 4px; border-radius: 6px; }
-    .dnum { font-size: 15px; }
-    .ev { font-size: 10px; }
-    .star { font-size: 11px; }
-    #todayBtn { margin-left: 0; }
+    /* На телефоне календарь занимает ровно экран: нет длинной страницы и автопрокрутки. */
+    html, body { width: 100%; height: 100%; overflow: hidden; }
+    #app {
+      flex-direction: column;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 0;
+      padding: 8px;
+      gap: 0;
+      overflow: hidden;
+    }
+    /* Обложка остаётся на компьютере; на телефоне освобождаем место самой сетке. */
+    #cover { display: none; }
+    #cal { flex: 1 1 auto; width: 100%; min-height: 0; overflow: hidden; }
+    #head { flex: 0 0 auto; gap: 7px; padding: 4px 0 8px; }
+    #monthName { min-width: 0; font-size: clamp(18px, 5vw, 24px); letter-spacing: 1px; }
+    .nav { width: 40px; height: 38px; font-size: 20px; }
+    #todayBtn { padding: 7px 10px; font-size: 13px; margin-left: 0; }
+    #week, #grid { gap: 3px; }
+    #week { flex: 0 0 auto; padding-bottom: 5px; }
+    #week div { font-size: 13px; }
+    #grid { flex: 1 1 0; min-height: 0; grid-template-rows: repeat(6, minmax(0, 1fr)); }
+    .day { min-height: 0; padding: 3px; border-radius: 5px; }
+    .dnum { font-size: 14px; }
+    .ev { font-size: 9px; }
+    .star { font-size: 10px; }
+    #signature { flex: 0 0 42px; min-height: 42px; padding: 0 5px; }
+    #signature img { height: 38px; }
   }
 </style>
 </head>
