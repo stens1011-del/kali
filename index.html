@@ -45,6 +45,8 @@
   .dnum { font-size: 19px; color: #e9d8ff; }
   .star { color: #fbbf24; font-size: 14px; }
   .ev { font-size: 12px; color: #a78bfa; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #signature { display: flex; justify-content: flex-end; align-items: center; flex: 0 0 auto; min-height: 54px; padding: 4px 8px 0; pointer-events: none; }
+  #signature img { display: block; width: auto; height: 44px; max-width: 110px; object-fit: contain; opacity: .9; }
   #modal { position: fixed; inset: 0; background: rgba(5,2,12,.8); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 5; }
   #modal.show { display: flex; }
   #box { width: min(460px, 100%); background: #1a0f2e; border: 1px solid #a855f7; border-radius: 12px; padding: 22px; box-shadow: 0 0 30px rgba(124,58,237,.7); }
@@ -82,6 +84,7 @@
     <div id="head"><button class="nav" id="prev" aria-label="Предыдущий месяц">◀</button><div id="monthName"></div><button class="nav" id="next" aria-label="Следующий месяц">▶</button><button id="todayBtn">Сегодня</button></div>
     <div id="week"><div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div></div>
     <div id="grid"></div>
+    <div id="signature" aria-label="Подпись автора"><img src="ro.png" alt="Подпись автора"></div>
   </div>
 </div>
 <div id="modal"><div id="box"><h3 id="mTitle"></h3><textarea id="mText" placeholder="Запишите события этого дня…"></textarea><p class="hint">Каждая строка — отдельное событие. Esc — закрыть, Ctrl+Enter — сохранить.</p><div class="row"><button id="delBtn">Очистить</button><button id="closeBtn">Закрыть</button><button id="saveBtn">Сохранить</button></div></div></div>
