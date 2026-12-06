@@ -20,7 +20,8 @@
   #openBtn { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%); margin-top: 0; z-index: 3; padding: 14px 38px; font-size: 19px; font-family: inherit; color: #f3e8ff; background: linear-gradient(180deg, #4c1d95, #2e1065); border: 1px solid #a855f7; border-radius: 6px; cursor: pointer; box-shadow: 0 0 18px rgba(168,85,247,.6); z-index: 2; }
   #app { display: flex; min-height: 100vh; padding: 18px; gap: 18px; background: #0d0518; }
   #cover { flex: 0 0 34%; aspect-ratio: 1 / 1; min-height: 0; border-radius: 4px; border: 5px double rgba(192,132,252,.95); position: relative; overflow: hidden; background: #150829; box-shadow: 0 0 18px rgba(168,85,247,.35), inset 0 0 12px rgba(168,85,247,.2); }
-  #cover .cover-photo { position: absolute; top: 0; left: 8px; width: calc(100% + 8px); height: 100%; object-fit: cover; object-position: center; opacity: 1; background: #150829; }
+  #cover .cover-photo { position: absolute; top: -10%; left: -10%; width: 120%; height: 120%; object-fit: cover; object-position: center; opacity: 1; background: #150829; cursor: grab; touch-action: none; user-select: none; }
+  #cover .cover-photo:active { cursor: grabbing; }
   #cover::after { content: none; }
   #cover .cn1, #cover .cn2 { z-index: 1; }
   #cover .cn1 { position: absolute; bottom: 16%; width: 100%; text-align: center; font-size: clamp(28px, 4vw, 44px); letter-spacing: 8px; font-weight: bold; color: #f5f0ff; text-shadow: 0 0 10px #a855f7, 0 0 30px #7c3aed; }
@@ -168,6 +169,32 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') changeMonth(-1);
   if (e.key === 'ArrowRight') changeMonth(1);
 });
+// Перетаскивание фото внутри рамки с ограничением: пустые края не показываются.
+(function enableCoverPhotoDrag() {
+  const cover = document.getElementById('cover');
+  const photo = cover.querySelector('.cover-photo');
+  let dragging = false, startX = 0, startY = 0, originLeft = 0, originTop = 0;
+  photo.addEventListener('pointerdown', e => {
+    dragging = true;
+    photo.setPointerCapture(e.pointerId);
+    startX = e.clientX; startY = e.clientY;
+    originLeft = parseFloat(photo.style.left || '-10');
+    originTop = parseFloat(photo.style.top || '-10');
+    e.preventDefault();
+  });
+  photo.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const maxX = cover.clientWidth * 0.2;
+    const maxY = cover.clientHeight * 0.2;
+    const left = Math.max(-20, Math.min(0, originLeft + (e.clientX - startX) / cover.clientWidth * 100));
+    const top = Math.max(-20, Math.min(0, originTop + (e.clientY - startY) / cover.clientHeight * 100));
+    photo.style.left = left + '%';
+    photo.style.top = top + '%';
+  });
+  const stop = () => { dragging = false; };
+  photo.addEventListener('pointerup', stop);
+  photo.addEventListener('pointercancel', stop);
+})();
 function openApp() { document.getElementById('splash').style.display = 'none'; document.getElementById('app').hidden = false; render(); }
 document.getElementById('openBtn').onclick = e => { e.stopPropagation(); openApp(); };
 
