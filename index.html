@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STEN — Календарь 2027</title>
+<title>Календарь 2027</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: Georgia, 'Times New Roman', serif; background: #0a0410; color: #e9d8ff; }
@@ -76,7 +76,7 @@
   <button id="openBtn">Открыть календарь ▸</button>
 </div>
 <div id="app" hidden>
-  <div id="cover"><img class="cover-photo" src="pol.png" alt="Фото календаря"><div class="cm"></div><div class="cn1">✦ STEN ✦</div><div class="cn2">КАЛЕНДАРЬ 2027</div></div>
+  <div id="cover"><img class="cover-photo" src="pol.png" alt="Фото календаря"></div>
   <div id="cal">
     <div id="head"><button class="nav" id="prev" aria-label="Предыдущий месяц">◀</button><div id="monthName"></div><button class="nav" id="next" aria-label="Следующий месяц">▶</button><button id="todayBtn">Сегодня</button></div>
     <div id="week"><div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div></div>
@@ -123,7 +123,7 @@ function render() {
       const st = document.createElement('div'); st.className = 'star'; st.textContent = '✦ ' + list.length; d.appendChild(st);
       const e1 = document.createElement('div'); e1.className = 'ev'; e1.textContent = list[0]; d.appendChild(e1);
     }
-    if (!other) d.onclick = () => openModal(key);
+    d.onclick = () => openModal(key);
     grid.appendChild(d);
   }
 }
