@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STEN — Календарь 2027</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #0a0410; color: #e9d8ff; }
+  #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; background: radial-gradient(circle at 72% 28%, #4c1d95 0%, #2e1065 30%, #1b0938 60%, #0a0410 100%); cursor: pointer; }
+  .stars span { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #d8b4fe; opacity: .7; box-shadow: 0 0 6px #a855f7; animation: tw 3s infinite; }
+  @keyframes tw { 50% { opacity: .2; } }
+  .moon { position: absolute; top: 7%; right: 12%; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f3e8ff, #c4b5fd 60%, #7c3aed); box-shadow: 0 0 60px 25px rgba(168,85,247,.45); }
+  .neon1 { font-size: clamp(52px, 10vw, 92px); letter-spacing: clamp(5px, 1.5vw, 14px); color: #f5f0ff; font-weight: bold; text-shadow: 0 0 8px #a855f7, 0 0 22px #7c3aed, 0 0 48px #6d28d9; z-index: 2; }
+  .neon2 { font-size: clamp(18px, 4vw, 30px); letter-spacing: clamp(3px, 1vw, 10px); margin-top: 6px; color: #ddd0ff; text-shadow: 0 0 8px #a855f7, 0 0 26px #7c3aed; z-index: 2; }
+  .neon3 { font-size: clamp(38px, 7vw, 58px); margin-top: 10px; color: #c084fc; font-style: italic; text-shadow: 0 0 10px #a855f7, 0 0 34px #7c3aed; z-index: 2; }
+  .crown { font-size: 44px; z-index: 2; }
+  #openBtn { margin-top: 44px; padding: 14px 38px; font-size: 19px; font-family: inherit; color: #f3e8ff; background: linear-gradient(180deg, #4c1d95, #2e1065); border: 1px solid #a855f7; border-radius: 6px; cursor: pointer; box-shadow: 0 0 18px rgba(168,85,247,.6); z-index: 2; }
+  #app { display: flex; min-height: 100vh; padding: 18px; gap: 18px; background: #0d0518; }
+  #cover { flex: 0 0 34%; min-height: 420px; border-radius: 14px; border: 1px solid #5b21b6; position: relative; overflow: hidden; background: radial-gradient(circle at 70% 25%, #4c1d95 0%, #2e1065 40%, #150829 80%); }
+  #cover .cn1 { position: absolute; bottom: 16%; width: 100%; text-align: center; font-size: clamp(28px, 4vw, 44px); letter-spacing: 8px; font-weight: bold; color: #f5f0ff; text-shadow: 0 0 10px #a855f7, 0 0 30px #7c3aed; }
+  #cover .cn2 { position: absolute; bottom: 9%; width: 100%; text-align: center; font-size: 26px; letter-spacing: 7px; color: #c084fc; text-shadow: 0 0 10px #a855f7; }
+  #cover .cm { position: absolute; top: 6%; right: 10%; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f3e8ff, #c4b5fd 60%, #7c3aed); box-shadow: 0 0 40px 15px rgba(168,85,247,.4); }
+  #cal { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  #head { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; padding: 8px 0 16px; }
+  #monthName { font-size: clamp(20px, 3vw, 30px); color: #c4b5fd; letter-spacing: 3px; min-width: 180px; text-align: center; }
+  .nav { font-size: 24px; background: #1e1140; color: #c084fc; border: 1px solid #5b21b6; border-radius: 6px; width: 46px; height: 40px; cursor: pointer; }
+  #todayBtn { font-size: 15px; padding: 8px 18px; background: #1e1140; color: #ddd0ff; border: 1px solid #5b21b6; border-radius: 6px; cursor: pointer; font-family: inherit; }
+  #week, #grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+  #week { padding-bottom: 8px; }
+  #week div { text-align: center; color: #a78bfa; font-size: 16px; }
+  #grid { flex: 1; grid-template-rows: repeat(6, minmax(75px, 1fr)); }
+  .day { min-width: 0; background: #170b2e; border: 1px solid #3b2160; border-radius: 10px; padding: 8px; cursor: pointer; display: flex; flex-direction: column; overflow: hidden; }
+  .day:hover { border-color: #a855f7; box-shadow: 0 0 10px rgba(168,85,247,.5); }
+  .day.other { opacity: .25; }
+  .day.weekend { background: #1c0d38; }
+  .day.today { background: #3b1d6e; border-color: #c084fc; box-shadow: 0 0 14px rgba(192,132,252,.7); }
+  .dnum { font-size: 19px; color: #e9d8ff; }
+  .star { color: #fbbf24; font-size: 14px; }
+  .ev { font-size: 12px; color: #a78bfa; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #modal { position: fixed; inset: 0; background: rgba(5,2,12,.8); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 5; }
+  #modal.show { display: flex; }
+  #box { width: min(460px, 100%); background: #1a0f2e; border: 1px solid #a855f7; border-radius: 12px; padding: 22px; box-shadow: 0 0 30px rgba(124,58,237,.7); }
+  #box h3 { color: #c4b5fd; font-weight: normal; margin-bottom: 10px; }
+  #box textarea { width: 100%; height: 150px; background: #0d0518; color: #e9d8ff; border: 1px solid #5b21b6; border-radius: 8px; padding: 10px; font-family: inherit; font-size: 15px; resize: vertical; }
+  #box p.hint { font-size: 12px; color: #a78bfa; margin: 8px 0 12px; }
+  #box .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+  #box button { padding: 9px 20px; border-radius: 6px; cursor: pointer; font-family: inherit; border: 1px solid #5b21b6; }
+  #saveBtn { background: #6d28d9; color: #fff; }
+  #delBtn, #closeBtn { background: #1e1140; color: #a78bfa; }
+  @media (max-width: 760px) {
+    #app { flex-direction: column; padding: 10px; gap: 12px; }
+    #cover { flex: none; min-height: 130px; }
+    #cover .cm { width: 58px; height: 58px; }
+    #cover .cn1 { bottom: 42%; }
+    #cover .cn2 { bottom: 12%; font-size: 18px; }
+    #grid, #week { gap: 4px; }
+    #grid { grid-template-rows: repeat(6, minmax(58px, 1fr)); }
+    .day { padding: 4px; border-radius: 6px; }
+    .dnum { font-size: 15px; }
+    .ev { font-size: 10px; }
+    .star { font-size: 11px; }
+    #todayBtn { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<div id="splash" title="Нажмите, чтобы открыть календарь">
+  <div class="stars" id="stars"></div><div class="moon"></div><div class="crown">♛</div>
+  <div class="neon1">STEN</div><div class="neon2">— КАЛЕНДАРЬ —</div><div class="neon3">2027</div>
+  <button id="openBtn">Открыть календарь ▸</button>
+</div>
+<div id="app" hidden>
+  <div id="cover"><div class="cm"></div><div class="cn1">✦ STEN ✦</div><div class="cn2">КАЛЕНДАРЬ 2027</div></div>
+  <div id="cal">
+    <div id="head"><button class="nav" id="prev" aria-label="Предыдущий месяц">◀</button><div id="monthName"></div><button class="nav" id="next" aria-label="Следующий месяц">▶</button><button id="todayBtn">Сегодня</button></div>
+    <div id="week"><div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div></div>
+    <div id="grid"></div>
+  </div>
+</div>
+<div id="modal"><div id="box"><h3 id="mTitle"></h3><textarea id="mText" placeholder="Запишите события этого дня…"></textarea><p class="hint">Каждая строка — отдельное событие. Esc — закрыть, Ctrl+Enter — сохранить.</p><div class="row"><button id="delBtn">Очистить</button><button id="closeBtn">Закрыть</button><button id="saveBtn">Сохранить</button></div></div></div>
+<script>
+'use strict';
+const MONTHS = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+let cur = new Date(); cur.setDate(1);
+let editing = null;
+for (let i = 0; i < 60; i++) {
+  const s = document.createElement('span');
+  s.style.left = Math.random() * 100 + '%'; s.style.top = Math.random() * 100 + '%';
+  s.style.animationDelay = Math.random() * 3 + 's'; document.getElementById('stars').appendChild(s);
+}
+function allEvents() {
+  try { return JSON.parse(localStorage.getItem('sten_events') || '{}'); } catch (e) { return {}; }
+}
+function saveEvents(events) {
+  try { localStorage.setItem('sten_events', JSON.stringify(events)); }
+  catch (e) { alert('Не удалось сохранить события. Проверьте настройки хранилища браузера.'); }
+}
+function render() {
+  const y = cur.getFullYear(), m = cur.getMonth();
+  document.getElementById('monthName').textContent = MONTHS[m] + ' ' + y;
+  const grid = document.getElementById('grid'); grid.innerHTML = '';
+  const events = allEvents();
+  const first = (new Date(y, m, 1).getDay() + 6) % 7;
+  const days = new Date(y, m + 1, 0).getDate();
+  const prevDays = new Date(y, m, 0).getDate();
+  const now = new Date();
+  const isCurMonth = now.getFullYear() === y && now.getMonth() === m;
+  for (let i = 0; i < 42; i++) {
+    const d = document.createElement('div'); d.className = 'day';
+    let num, other = false;
+    if (i < first) { num = prevDays - first + 1 + i; other = true; }
+    else if (i < first + days) num = i - first + 1;
+    else { num = i - first - days + 1; other = true; }
+    if (other) d.classList.add('other');
+    if (!other && isCurMonth && num === now.getDate()) d.classList.add('today');
+    if (i % 7 >= 5) d.classList.add('weekend');
+    const key = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(num).padStart(2, '0');
+    const list = events[key] || [];
+    const n = document.createElement('div'); n.className = 'dnum'; n.textContent = num; d.appendChild(n);
+    if (!other && list.length) {
+      const st = document.createElement('div'); st.className = 'star'; st.textContent = '✦ ' + list.length; d.appendChild(st);
+      const e1 = document.createElement('div'); e1.className = 'ev'; e1.textContent = list[0]; d.appendChild(e1);
+    }
+    if (!other) d.onclick = () => openModal(key);
+    grid.appendChild(d);
+  }
+}
+function openModal(key) {
+  editing = key;
+  document.getElementById('mTitle').textContent = 'События — ' + key.split('-').reverse().join('.');
+  document.getElementById('mText').value = (allEvents()[key] || []).join('\n');
+  document.getElementById('modal').classList.add('show'); document.getElementById('mText').focus();
+}
+function closeModal() { document.getElementById('modal').classList.remove('show'); editing = null; }
+document.getElementById('saveBtn').onclick = () => {
+  if (!editing) return;
+  const lines = document.getElementById('mText').value.split('\n').map(s => s.trim()).filter(Boolean);
+  const events = allEvents(); if (lines.length) events[editing] = lines; else delete events[editing];
+  saveEvents(events); closeModal(); render();
+};
+document.getElementById('delBtn').onclick = () => {
+  if (!editing) return;
+  const events = allEvents(); delete events[editing]; saveEvents(events); closeModal(); render();
+};
+document.getElementById('closeBtn').onclick = closeModal;
+document.getElementById('modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
+document.getElementById('prev').onclick = () => { cur.setMonth(cur.getMonth() - 1); render(); };
+document.getElementById('next').onclick = () => { cur.setMonth(cur.getMonth() + 1); render(); };
+document.getElementById('todayBtn').onclick = () => { const n = new Date(); cur = new Date(n.getFullYear(), n.getMonth(), 1); render(); };
+document.addEventListener('keydown', e => {
+  if (document.getElementById('modal').classList.contains('show')) {
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'Enter' && e.ctrlKey) document.getElementById('saveBtn').click();
+    return;
+  }
+  if (e.key === 'ArrowLeft') { cur.setMonth(cur.getMonth() - 1); render(); }
+  if (e.key === 'ArrowRight') { cur.setMonth(cur.getMonth() + 1); render(); }
+});
+function openApp() { document.getElementById('splash').style.display = 'none'; document.getElementById('app').hidden = false; render(); }
+document.getElementById('openBtn').onclick = e => { e.stopPropagation(); openApp(); };
+document.getElementById('splash').onclick = openApp;
+</script>
+</body>
+</html>
